@@ -56,6 +56,19 @@ func _ready() -> void:
 	Log.success("ExampleScene ready")
 	Log.todo("publish the latest version")
 
+	Log.set_callsite_file_depth(2)
+	Log.pr("depth 2")
+	Log.set_callsite_file_depth(0)
+	Log.pr("depth 0")
+	Log.set_callsite_file_depth(3)
+	Log.pr("depth 3")
+	Log.set_callsite_file_depth(4)
+	Log.pr("depth 4")
+	Log.set_callsite_file_depth(100)
+	Log.pr("depth 100")
+	Log.set_callsite_file_depth(1)
+	Log.pr("depth 1")
+
 
 ## Connected to CheckButtonColors.
 func set_enable_colors(enable: bool) -> void:

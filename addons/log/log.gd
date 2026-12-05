@@ -239,6 +239,39 @@ static func use_timestamp_type(timestamp_type: Log.TimestampTypes) -> void:
 	_core.config.use_timestamp_type(timestamp_type)
 
 
+################
+# Warn on TODO #
+################
+
+## Disable warning on Log.todo().
+static func disable_warn_todo() -> void:
+	_core.config.disable_warn_todo()
+
+
+## Enable warning on Log.todo().
+static func enable_warn_todo() -> void:
+	_core.config.enable_warn_todo()
+
+
+static func get_warn_todo() -> int:
+	return _core.config.get_warn_todo()
+
+
+############
+# Callsite #
+############
+
+## Set the depth to show on the file path in the callsite.
+##
+## Defaults to 1 (just the file's basename).
+static func set_callsite_file_depth(new_depth: int) -> void:
+	_core.config.set_callsite_file_depth(new_depth)
+
+
+static func get_callsite_file_depth() -> int:
+	return _core.config.get_callsite_file_depth()
+
+
 ###################
 # Type Overwrites #
 ###################
@@ -273,24 +306,6 @@ static func register_type_overwrite(key: String, handler: Callable) -> void:
 ## [code]func(obj): return {name=obj.name}[/code]).
 static func register_type_overwrites(overwrites: Dictionary) -> void:
 	_core.register_type_overwrites(overwrites)
-
-
-################
-# Warn on TODO #
-################
-
-## Disable warning on Log.todo().
-static func disable_warn_todo() -> void:
-	_core.config.disable_warn_todo()
-
-
-## Enable warning on Log.todo().
-static func enable_warn_todo() -> void:
-	_core.config.enable_warn_todo()
-
-
-static func get_warn_todo() -> int:
-	return _core.config.get_warn_todo()
 
 
 #############

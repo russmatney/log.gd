@@ -23,6 +23,7 @@ const KEY_TIMESTAMP_TYPE: String = "%s/timestamp_type" % KEY_PREFIX
 const KEY_HUMAN_READABLE_TIMESTAMP_FORMAT: String = "%s/human_readable_timestamp_format" % KEY_PREFIX
 const KEY_SHOW_PROCESS_UNIQUE_ID: String = "%s/show_process_unique_id" % KEY_PREFIX
 const KEY_FLOAT_PRECISION: String = "%s/float_precision" % KEY_PREFIX
+const KEY_CALLSITE_FILE_DEPTH: String = "%s/callsite_file_depth" % KEY_PREFIX
 
 const CONFIG_DEFAULTS: Dictionary[String, Variant] = {
 	KEY_COLOR_THEME_RESOURCE_PATH: "res://addons/log/color_theme_dark.tres",
@@ -40,6 +41,7 @@ const CONFIG_DEFAULTS: Dictionary[String, Variant] = {
 	KEY_HUMAN_READABLE_TIMESTAMP_FORMAT: "{hour}:{minute}:{second}",
 	KEY_SHOW_PROCESS_UNIQUE_ID: false,
 	KEY_FLOAT_PRECISION: 3,
+	KEY_CALLSITE_FILE_DEPTH: 1,
 }
 
 
@@ -107,6 +109,7 @@ static func setup_settings(opts: Dictionary = {}) -> void:
 	initialize_setting(KEY_HUMAN_READABLE_TIMESTAMP_FORMAT, CONFIG_DEFAULTS[KEY_HUMAN_READABLE_TIMESTAMP_FORMAT], TYPE_STRING)
 	initialize_setting(KEY_SHOW_PROCESS_UNIQUE_ID, CONFIG_DEFAULTS[KEY_SHOW_PROCESS_UNIQUE_ID], TYPE_BOOL)
 	initialize_setting(KEY_FLOAT_PRECISION, CONFIG_DEFAULTS[KEY_FLOAT_PRECISION], TYPE_INT)
+	initialize_setting(KEY_CALLSITE_FILE_DEPTH, CONFIG_DEFAULTS[KEY_CALLSITE_FILE_DEPTH], TYPE_INT)
 
 
 ##########
@@ -329,3 +332,21 @@ func disable_warn_todo() -> void:
 ## Re-enable warning on Log.todo().
 func enable_warn_todo() -> void:
 	values[KEY_WARN_TODO] = true
+
+
+############
+# Callsite #
+############
+
+## Set the depth to show on the file path in the callsite.
+##
+## Values below 1 will be clamped to 1.
+func set_callsite_file_depth(new_depth: int) -> void:
+	if new_depth < 1:
+		new_depth = 1
+	values[KEY_CALLSITE_FILE_DEPTH] = new_depth
+
+
+func get_callsite_file_depth() -> int:
+	var depth = values[KEY_CALLSITE_FILE_DEPTH]
+	return depth if depth > 0 else 1

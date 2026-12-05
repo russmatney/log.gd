@@ -513,6 +513,11 @@ func _to_pretty(msg: Variant, pretty_opts: PrettyOpts, color_opts: ColorOpts = n
 # Prefix #
 ##########
 
+func _callsite_file_label(basename: String) -> String:
+	var depth = config.get_callsite_file_depth()
+	var parts = basename.split("/").slice(-depth)
+	return "/".join(parts)
+
 # callsite
 func prefix_callsite(pretty_opts: PrettyOpts, color_opts: ColorOpts) -> String:
 	var m: String = ""
@@ -530,7 +535,7 @@ func prefix_callsite(pretty_opts: PrettyOpts, color_opts: ColorOpts) -> String:
 
 	var call_site: Dictionary = stack[0]
 	var call_site_source: String = call_site.get("source", "")
-	var basename: String = call_site_source.get_file().get_basename()
+	var basename: String = _callsite_file_label(call_site_source.get_basename())
 	var line_num: String = str(call_site.get("line", 0))
 	var prefix_type := ""
 	if call_site_source.match("*/test/*"):
