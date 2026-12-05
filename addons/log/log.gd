@@ -365,6 +365,11 @@ static func log(...msgs: Array) -> void:
 	_core._do_pr(msgs)
 
 
+## Like [code]Log.pr()[/code], but appends '[SUCCESS]'.
+static func success(...msgs: Array) -> void:
+	_core._do_success(msgs)
+
+
 ## Pretty-print the passed arguments in a single line.
 static func debug(...msgs: Array) -> void:
 	_core._do_debug(msgs)

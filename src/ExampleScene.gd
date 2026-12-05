@@ -53,6 +53,9 @@ func _ready() -> void:
 	line_edit_timestamp_format.text = Log.get_timestamp_format()
 	spin_box_float_precision.set_value_no_signal(Log.get_float_precision())
 
+	Log.success("ExampleScene ready")
+	Log.todo("publish the latest version")
+
 
 ## Connected to CheckButtonColors.
 func set_enable_colors(enable: bool) -> void:

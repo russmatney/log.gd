@@ -699,6 +699,16 @@ func log(...msgs: Array) -> void:
 	_do_pr(msgs)
 
 
+func _do_success(msgs: Array) -> void:
+	msgs.append("[SUCCESS]")
+	_do_pr(msgs)
+
+
+## Like [code]pr()[/code], but appends '[SUCCESS]'.
+func success(...msgs: Array) -> void:
+	_do_success(msgs)
+
+
 func _do_prn(msgs: Array) -> void:
 	print_rich(_to_printable(msgs, PrettyOpts.with_depth(1)))
 
