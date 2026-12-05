@@ -754,7 +754,7 @@ func warn(...msgs: Array) -> void:
 	_do_warn(msgs)
 
 
-func _do_warn_todo(msgs: Array) -> void:
+func _do_todo_warn(msgs: Array) -> void:
 	if config.get_warn_todo() and config.get_log_level() > Log.Levels.WARN:
 		return
 	elif not config.get_warn_todo() and config.get_log_level() > Log.Levels.INFO:
@@ -770,7 +770,7 @@ func _do_warn_todo(msgs: Array) -> void:
 ##
 ## Pretty cool - lets you use the warnings tab as a TODO list!
 func todo(...msgs: Array) -> void:
-	_do_warn_todo(msgs)
+	_do_todo_warn(msgs)
 
 
 func _do_err(msgs: Array) -> void:
