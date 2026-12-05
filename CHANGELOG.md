@@ -1,11 +1,40 @@
 # CHANGELOG
 
 
+## v0.3.1
+
+
+### 5 Dec 2026
+
+- ([`aefeacc`](https://github.com/russmatney/log.gd/commit/aefeacc)) feat: configurable callsite depth
+
+  > Adds support for configurable callsite depth. Set to 2 to see the
+  > calling directory, or arbitrarily high to see to the res:// root.
+  > 
+  > Thank you @Merith-TK for the request!
+  > 
+  > Resolves #30
+
+- ([`b40bc1f`](https://github.com/russmatney/log.gd/commit/b40bc1f)) feat: add Log.success()
+
+  > Not much to this yet, but we maybe helpful and simple enough.
+  > 
+  > Resolves #22
+
+- ([`b0499cc`](https://github.com/russmatney/log.gd/commit/b0499cc)) fix: correct internal fn name
+
+  > A quick fix - thanks for the call out @anatolbogun
+  > 
+  > Resolves #31.
+
+
 ## v0.3.0
 
 
 ### 21 Nov 2026
 
+- ([`ff4d41c`](https://github.com/russmatney/log.gd/commit/ff4d41c)) fix: git attrs for release
+- ([`30bbae3`](https://github.com/russmatney/log.gd/commit/30bbae3)) release: new version: v0.3.0
 - ([`fcd7438`](https://github.com/russmatney/log.gd/commit/fcd7438)) docs: link to codeberg, godot asset store
 
 ### 25 Oct 2026
